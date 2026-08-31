@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Work — Rania Jarral</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<canvas id="starfield"></canvas>
+<div id="scroll-progress" aria-hidden="true"></div>
+
+<!-- TOP BAR — name + search -->
+<header class="topbar">
+    <a href="index.html" class="topbar-name">Rania Jarral</a>
+    <div class="topbar-search" id="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="searchInput" placeholder="Search — jump to a project" autocomplete="off" spellcheck="false" aria-label="Search and jump to a project">
+        <div class="search-results" id="searchResults" role="listbox"></div>
+    </div>
+</header>
+
+<!-- PROJECTS — dedicated deep-dive page -->
+<main class="projects-page" id="top" data-search="The Work">
+    <div class="section-inner">
+        <a class="back-home" href="index.html"><span aria-hidden="true">&larr;</span> Home</a>
+        <div class="work-kicker">&gt; projects.log</div>
+        <h1 class="work-heading">The Work</h1>
+        <p class="work-lede">Six builds, grouped by where they live. Each row opens to the problem, the decision behind it, and what came of it.</p>
+
+        <div class="cases">
+
+            <div class="case-cat">// CONNECT ECOSYSTEM</div>
+
+            <article class="case" data-reveal id="connect-live" data-search="Connect Live">
+                <button class="case-head" aria-expanded="false">
+                    <span class="case-thumb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+                    <span class="case-name">Connect Live &mdash; AI Sales Chatbot <span class="case-year">2025</span></span>
+                    <span class="case-problem">Prospects were dropping off &mdash; every one needed a human</span>
+                    <span class="case-metric">5-stage flow, live in prod</span>
+                    <span class="case-toggle" aria-hidden="true"></span>
+                </button>
+                <div class="case-body">
+                    <div class="case-body-inner">
+                        <div class="case-cols">
+                            <div class="case-text">
+                                <div class="case-field"><span class="case-label">The Problem</span>
+                                    <p>Manual sales conversations couldn't scale &mdash; every prospect needed a human to guide them through intake.</p></div>
+                                <div class="case-field case-decision"><span class="case-label">The Decision</span>
+                                    <p>Split the AI into two roles &mdash; a backend state machine that controls the conversation stage, and Claude handling only the language inside each stage. The AI never runs the funnel itself.</p></div>
+                                <div class="case-field case-outcome"><span class="case-label">The Outcome</span>
+                                    <p>A fully automated <strong>5-stage flow</strong> (name &rarr; brand &rarr; store URL &rarr; email &rarr; trial) now handles all prospect intake, live in production.</p></div>
+                            </div>
+                            <div class="case-visual"><div class="case-shot">[ screenshot: connect_live_flow.png ]</div></div>
+                        </div>
+                        <div class="case-tags"><span class="case-tag">React</span><span class="case-tag">ChatBotify</span><span class="case-tag">Express.js</span><span class="case-tag">Claude API</span><span class="case-tag">Supabase</span></div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="case" data-reveal id="connect-audit-skill" data-search="Connect Audit Skill">
+                <button class="case-head" aria-expanded="false">
+                    <span class="case-thumb" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+                    <span class="case-name">Connect Audit Skill <span class="case-year">2025</span></span>
+                    <span class="case-problem">Auditing a prospect's store meant manual digging, no login</span>
+                    <span class="case-metric">no-login store audit</span>
+                    <span class="case-toggle" aria-hidden="true"></span>
+                </button>
+                <div class="case-body">
+                    <div class="case-body-inner">
+                        <div class="case-cols">
+                            <div class="case-text">
+                                <div class="case-field"><span class="case-label">The Problem</span>
+                                    <p>Auditing a prospect's Shopify store to find gaps meant manual investigation &mdash; and you almost never have login access.</p></div>
+                                <div class="case-field case-decision"><span class="case-label">The Decision</span>
+                                    <p>A packaged Claude skill that audits from the outside &mdash; PageSpeed API plus public-page scraping to detect installed apps, missing automations and performance issues &mdash; then drafts the audit email. Handles non-Shopify platforms, password-locked stores and no-ecommerce landing pages.</p></div>
+                                <div class="case-field case-outcome"><span class="case-label">The Outcome</span>
+                                    <p>A ready-to-send store audit that needs <strong>no credentials</strong>.</p></div>
+                            </div>
+                            <div class="case-visual"><div class="case-shot">[ output: audit_email_draft.png ]</div></div>
+                        </div>
+                        <div class="case-tags"><span class="case-tag">Claude Skill</span><span class="case-tag">PageSpeed API</span><span class="case-tag">Scraping</span></div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="case" data-reveal id="connect-nfc" data-search="Connect NFC Platform">
+                <button class="case-head" aria-expanded="false">
+                    <span class="case-thumb" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
+                    <span class="case-name">Connect &mdash; NFC Profile Platform <span class="case-year">2024</span></span>
+                    <span class="case-problem">Sharing contact info means typos and dead numbers</span>
+                    <span class="case-metric">tap-to-view, no app</span>
+                    <span class="case-toggle" aria-hidden="true"></span>
+                </button>
+                <div class="case-body">
+                    <div class="case-body-inner">
+                        <div class="case-cols">
+                            <div class="case-text">
+                                <div class="case-field"><span class="case-label">The Problem</span>
+                                    <p>The person receiving your details has to type them in, and whatever they save is stale the moment a title or number changes.</p></div>
+                                <div class="case-field case-decision"><span class="case-label">The Decision</span>
+                                    <p>Made the physical card a pointer, not the payload &mdash; a tap or scan opens a live, branded profile hosted online, so the card is never reprinted and the receiver installs nothing. A separate creator and editor let non-technical admins issue and restyle cards themselves.</p></div>
+                                <div class="case-field case-outcome"><span class="case-label">The Outcome</span>
+                                    <p>Consumers tap an NFC card or scan a QR and instantly see a themed profile with current links &mdash; <strong>no app install</strong> on either side.</p></div>
+                            </div>
+                            <div class="case-visual"><div class="case-shot">[ screenshot: connect_nfc_viewer.png ]</div></div>
+                        </div>
+                        <div class="case-tags"><span class="case-tag">Flutter</span><span class="case-tag">NFC</span><span class="case-tag">QR</span><span class="case-tag">Firebase</span></div>
+                    </div>
+                </div>
+            </article>
+
+            <div class="case-cat">// AUTOMATION LAB</div>
+
+            <article class="case" data-reveal id="renewal-upsell" data-search="Renewal & Upsell">
+                <button class="case-head" aria-expanded="false">
+                    <span class="case-thumb" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+                    <span class="case-name">Renewal &amp; Upsell Email System <span class="case-year">2024</span></span>
+                    <span class="case-problem">Renewal tracking and email prep were done by hand</span>
+                    <span class="case-metric">&minus;90% manual work</span>
+                    <span class="case-toggle" aria-hidden="true"></span>
+                </button>
+                <div class="case-body">
+                    <div class="case-body-inner">
+                        <div class="case-cols">
+                            <div class="case-text">
+                                <div class="case-field"><span class="case-label">The Problem</span>
+                                    <p>Watching subscription renewal dates and preparing renewal and upsell emails by hand ate into sales-team time every week.</p></div>
+                                <div class="case-field case-decision"><span class="case-label">The Decision</span>
+                                    <p>A Make.com pipeline reads renewal dates from Google Sheets, fires the reminder and upsell offer, updates tracking status and posts to Slack &mdash; one flow, no manual step.</p></div>
+                                <div class="case-field case-outcome"><span class="case-label">The Outcome</span>
+                                    <p><strong>&minus;90%</strong> of the manual tracking and email-prep time, gone.</p></div>
+                            </div>
+                            <div class="case-visual"><div class="case-shot">[ diagram: renewal_make_scenario.png ]</div></div>
+                        </div>
+                        <div class="case-tags"><span class="case-tag">Make.com</span><span class="case-tag">Google Sheets</span><span class="case-tag">Slack</span></div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="case" data-reveal id="applicant-tracking" data-search="Applicant Tracking">
+                <button class="case-head" aria-expanded="false">
+                    <span class="case-thumb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 6h10M11 12h10M11 18h10"/><path d="m3 6 1.5 1.5L7 5"/><path d="m3 12 1.5 1.5L7 11"/><path d="m3 18 1.5 1.5L7 17"/></svg></span>
+                    <span class="case-name">Applicant Tracking System <span class="case-year">2024</span></span>
+                    <span class="case-problem">Every application meant manual filing, logging and replies</span>
+                    <span class="case-metric">&minus;80% HR admin</span>
+                    <span class="case-toggle" aria-hidden="true"></span>
+                </button>
+                <div class="case-body">
+                    <div class="case-body-inner">
+                        <div class="case-cols">
+                            <div class="case-text">
+                                <div class="case-field"><span class="case-label">The Problem</span>
+                                    <p>Each incoming job application meant filing the resume, logging the candidate, creating a task and replying &mdash; all by hand.</p></div>
+                                <div class="case-field case-decision"><span class="case-label">The Decision</span>
+                                    <p>One flow from the inbox out: detect the application, upload the resume to Drive, log to Sheets, create a Trello card per applicant, alert the hiring manager in Slack and auto-acknowledge the candidate.</p></div>
+                                <div class="case-field case-outcome"><span class="case-label">The Outcome</span>
+                                    <p><strong>&minus;80%</strong> of HR admin work removed from the process.</p></div>
+                            </div>
+                            <div class="case-visual"><div class="case-shot">[ diagram: ats_make_scenario.png ]</div></div>
+                        </div>
+                        <div class="case-tags"><span class="case-tag">Make.com</span><span class="case-tag">Google Drive</span><span class="case-tag">Trello</span><span class="case-tag">Slack</span></div>
+                    </div>
+                </div>
+            </article>
+
+            <div class="case-cat">// AI CONTEXT REPOSITORY</div>
+
+            <article class="case" data-reveal id="ai-context-repository" data-search="AI Context Repository">
+                <button class="case-head" aria-expanded="false">
+                    <span class="case-thumb" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
+                    <span class="case-name">AI Context Repository <span class="case-year">2025</span></span>
+                    <span class="case-problem">Family files scattered everywhere, no way to search them</span>
+                    <span class="case-metric">pgvector semantic search</span>
+                    <span class="case-toggle" aria-hidden="true"></span>
+                </button>
+                <div class="case-body">
+                    <div class="case-body-inner">
+                        <div class="case-cols">
+                            <div class="case-text">
+                                <div class="case-field"><span class="case-label">The Problem</span>
+                                    <p>Family documents and files lived across a dozen scattered locations with no way to search or ask questions about them.</p></div>
+                                <div class="case-field case-decision"><span class="case-label">The Decision</span>
+                                    <p>Built semantic search on top of raw storage &mdash; 3072-dim embeddings via pgvector, plus AI auto-categorization at ingest, so content organizes itself. Deployed as a permanent Windows service on a local mini PC.</p></div>
+                                <div class="case-field case-outcome"><span class="case-label">The Outcome</span>
+                                    <p>A Telegram bot with <strong>7 commands</strong> lets anyone in the family ingest, search and ask questions about the archive from their phone.</p></div>
+                            </div>
+                            <div class="case-visual"><div class="case-shot">[ screenshot: repo_semantic_search.png ]</div></div>
+                        </div>
+                        <div class="case-tags"><span class="case-tag">Neon Postgres</span><span class="case-tag">pgvector</span><span class="case-tag">Cloudflare R2</span><span class="case-tag">Telegram</span><span class="case-tag">NSSM</span></div>
+                    </div>
+                </div>
+            </article>
+
+        </div><!-- /cases -->
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
